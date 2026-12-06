@@ -15,8 +15,8 @@ const TITLE = "KYO8 — Backend / Infrastructure Engineer";
 const DESCRIPTION =
   "Kyoya's portfolio — backend and infrastructure engineering. Go, AWS, Terraform, and low-level systems.";
 
-// Regenerate public pages at most once per minute.
-export const revalidate = 60;
+// Regenerate public pages at most once every 12 hours.
+export const revalidate = 43200;
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://kyo8.dev"),
