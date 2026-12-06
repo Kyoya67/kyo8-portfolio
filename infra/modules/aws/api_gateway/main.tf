@@ -62,7 +62,7 @@ resource "aws_api_gateway_deployment" "kyo8_portfolios" {
  * API Gateway Resource: /{proxy+}
  ********************************************************/
 
-resource "aws_api_gateway_resource" "proxy" {
+resource "aws_api_gateway_resource" "public_proxy" {
   parent_id   = aws_api_gateway_rest_api.kyo8_portfolio.root_resource_id
   rest_api_id = aws_api_gateway_rest_api.kyo8_portfolio.id
   path_part   = "{proxy+}"
@@ -72,22 +72,22 @@ resource "aws_api_gateway_resource" "proxy" {
  * GET
  ********************************************************/
 
-resource "aws_api_gateway_method" "proxy_get" {
+resource "aws_api_gateway_method" "public_proxy_get" {
   authorization = "NONE"
   http_method   = "GET"
   request_parameters = {
     "method.request.path.proxy" = true
   }
-  resource_id = aws_api_gateway_resource.proxy.id
+  resource_id = aws_api_gateway_resource.public_proxy.id
   rest_api_id = aws_api_gateway_rest_api.kyo8_portfolio.id
 }
 
-resource "aws_api_gateway_integration" "proxy_get" {
+resource "aws_api_gateway_integration" "public_proxy_get" {
   connection_type         = "INTERNET"
   http_method             = "GET"
   integration_http_method = "POST"
   passthrough_behavior    = "WHEN_NO_MATCH"
-  resource_id             = aws_api_gateway_resource.proxy.id
+  resource_id             = aws_api_gateway_resource.public_proxy.id
   response_transfer_mode  = "BUFFERED"
   rest_api_id             = aws_api_gateway_rest_api.kyo8_portfolio.id
   timeout_milliseconds    = 29000
@@ -99,22 +99,22 @@ resource "aws_api_gateway_integration" "proxy_get" {
  * OPTIONS
  ********************************************************/
 
-resource "aws_api_gateway_method" "proxy_options" {
+resource "aws_api_gateway_method" "public_proxy_options" {
   authorization = "NONE"
   http_method   = "OPTIONS"
   request_parameters = {
     "method.request.path.proxy" = true
   }
-  resource_id = aws_api_gateway_resource.proxy.id
+  resource_id = aws_api_gateway_resource.public_proxy.id
   rest_api_id = aws_api_gateway_rest_api.kyo8_portfolio.id
 }
 
-resource "aws_api_gateway_integration" "proxy_options" {
+resource "aws_api_gateway_integration" "public_proxy_options" {
   connection_type         = "INTERNET"
   http_method             = "OPTIONS"
   integration_http_method = "POST"
   passthrough_behavior    = "WHEN_NO_MATCH"
-  resource_id             = aws_api_gateway_resource.proxy.id
+  resource_id             = aws_api_gateway_resource.public_proxy.id
   response_transfer_mode  = "BUFFERED"
   rest_api_id             = aws_api_gateway_rest_api.kyo8_portfolio.id
   timeout_milliseconds    = 29000
@@ -125,7 +125,6 @@ resource "aws_api_gateway_integration" "proxy_options" {
 /********************************************************
  * API Gateway Resource: /admin/{proxy+}
  ********************************************************/
-
 resource "aws_api_gateway_resource" "admin" {
   parent_id   = aws_api_gateway_rest_api.kyo8_portfolio.root_resource_id
   path_part   = "admin"
