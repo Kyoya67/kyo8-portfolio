@@ -23,7 +23,7 @@ interface RowStatus {
 
 const IDLE_STATUS: RowStatus = { saving: false, error: null, saved: false };
 
-export default function CertificationsPage() {
+export default function CertificationsEditor() {
   const [certifications, setCertifications] = useState<Certification[] | null>(null);
   const [newIds, setNewIds] = useState<Set<string>>(new Set());
   const [loading, setLoading] = useState(true);
@@ -112,7 +112,7 @@ export default function CertificationsPage() {
 
   if (loading) {
     return (
-      <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6">
+      <div className="mt-8">
         <PanelFrame className="animate-fade-up">
           <PanelHeading number="07" title="Certifications / 保有資格" />
           <div className="px-6 py-14 text-center">
@@ -127,7 +127,7 @@ export default function CertificationsPage() {
 
   if (loadError) {
     return (
-      <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6">
+      <div className="mt-8">
         <PanelFrame className="animate-fade-up">
           <PanelHeading number="07" title="Certifications / 保有資格" />
           <div className="flex flex-col items-center gap-4 px-6 py-14 text-center">
@@ -149,7 +149,7 @@ export default function CertificationsPage() {
   if (!certifications) return null;
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6">
+    <div className="mt-8">
       <PanelFrame className="animate-fade-up">
         <PanelHeading number="07" title="Certifications / 保有資格" />
 

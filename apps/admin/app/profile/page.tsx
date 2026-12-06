@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import type { Profile } from "@/types";
 import { getProfile, updateProfile } from "@/lib/api/profile";
 import { PanelFrame, PanelHeading } from "@kyo8/ui";
+import CertificationsEditor from "@/components/CertificationsEditor";
 
 interface FormState {
   name: string;
@@ -220,6 +221,7 @@ export default function ProfilePage() {
           </div>
         </form>
       </PanelFrame>
+      <CertificationsEditor />
     </div>
   );
 }

@@ -1,8 +1,8 @@
 # 保有資格の管理
 
-資格はDynamoDBの `certification-stg` / `certification-prd` テーブルに1件ずつ保存します。
+資格はDynamoDBの `certification-prd` テーブルに1件ずつ保存します。
 パーティションキーは `id`（文字列）、課金はオンデマンドです。
-管理画面のDashboardから「Certifications / 保有資格」を開き、日英の資格名、発行元、取得月（YYYY-MM）、表示順を編集します。
+管理画面のDashboardから「Profile」を開き、プロフィール欄の下で日英の資格名、発行元、取得月（YYYY-MM）、表示順を編集します。
 取得月は月単位です。公開About欄は表示順の昇順（同順位はID順）で表示します。
 
 ## API
