@@ -2,7 +2,7 @@ import type { Certification } from "@/types";
 import { apiFetch } from "./client";
 
 export async function getCertifications(): Promise<Certification[]> {
-  const res = await apiFetch("/certifications", { cache: "no-store" });
+  const res = await apiFetch("/certifications");
   return res.json();
 }
 
