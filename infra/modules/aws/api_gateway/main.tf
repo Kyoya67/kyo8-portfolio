@@ -96,6 +96,33 @@ resource "aws_api_gateway_integration" "proxy_get" {
 }
 
 /********************************************************
+ * OPTIONS
+ ********************************************************/
+
+resource "aws_api_gateway_method" "proxy_options" {
+  authorization = "NONE"
+  http_method   = "OPTIONS"
+  request_parameters = {
+    "method.request.path.proxy" = true
+  }
+  resource_id = aws_api_gateway_resource.proxy.id
+  rest_api_id = aws_api_gateway_rest_api.kyo8_portfolio.id
+}
+
+resource "aws_api_gateway_integration" "proxy_options" {
+  connection_type         = "INTERNET"
+  http_method             = "OPTIONS"
+  integration_http_method = "POST"
+  passthrough_behavior    = "WHEN_NO_MATCH"
+  resource_id             = aws_api_gateway_resource.proxy.id
+  response_transfer_mode  = "BUFFERED"
+  rest_api_id             = aws_api_gateway_rest_api.kyo8_portfolio.id
+  timeout_milliseconds    = 29000
+  type                    = "AWS_PROXY"
+  uri                     = "arn:aws:apigateway:ap-northeast-1:lambda:path/2015-03-31/functions/${var.api_lambda_arn}/invocations"
+}
+
+/********************************************************
  * API Gateway Resource: /admin/{proxy+}
  ********************************************************/
 
