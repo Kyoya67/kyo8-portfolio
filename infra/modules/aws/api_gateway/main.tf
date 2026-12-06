@@ -44,6 +44,7 @@ resource "aws_api_gateway_base_path_mapping" "api" {
 /********************************************************
  * API Gateway Deployment
  ********************************************************/
+
 resource "aws_api_gateway_deployment" "kyo8_portfolios" {
   rest_api_id = aws_api_gateway_rest_api.kyo8_portfolio.id
 
@@ -125,21 +126,23 @@ resource "aws_api_gateway_integration" "public_proxy_options" {
 /********************************************************
  * API Gateway Resource: /admin/{proxy+}
  ********************************************************/
+
 resource "aws_api_gateway_resource" "admin" {
   parent_id   = aws_api_gateway_rest_api.kyo8_portfolio.root_resource_id
-  path_part   = "admin"
   rest_api_id = aws_api_gateway_rest_api.kyo8_portfolio.id
+  path_part   = "admin"
 }
 
 resource "aws_api_gateway_resource" "admin_proxy" {
   parent_id   = aws_api_gateway_resource.admin.id
-  path_part   = "{proxy+}"
   rest_api_id = aws_api_gateway_rest_api.kyo8_portfolio.id
+  path_part   = "{proxy+}"
 }
 
 /********************************************************
  * API Gateway Authorizer: Cognito User Pools
  ********************************************************/
+
 resource "aws_api_gateway_authorizer" "cognito_kyo8_portfolio" {
   name            = "cognito-kyo8-portfolio-${var.env}"
   identity_source = "method.request.header.Authorization"
