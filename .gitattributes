@@ -1,0 +1,2 @@
+# Generated diagram HTML should not affect GitHub's language statistics.
+assets/diagrams/*.html linguist-generated=true

@@ -44,12 +44,27 @@ resource "aws_api_gateway_base_path_mapping" "api" {
 /********************************************************
  * API Gateway Deployment
  ********************************************************/
+
 resource "aws_api_gateway_deployment" "kyo8_portfolios" {
   rest_api_id = aws_api_gateway_rest_api.kyo8_portfolio.id
 
   triggers = {
     redeployment = sha1(jsonencode([
-      var.deploy_version
+      var.deploy_version,
+      aws_api_gateway_resource.public_proxy.id,
+      aws_api_gateway_method.public_proxy_get.id,
+      aws_api_gateway_integration.public_proxy_get.id,
+      aws_api_gateway_method.public_proxy_options.id,
+      aws_api_gateway_integration.public_proxy_options.id,
+      aws_api_gateway_resource.admin_proxy.id,
+      aws_api_gateway_method.admin_proxy_post.id,
+      aws_api_gateway_integration.admin_proxy_post.id,
+      aws_api_gateway_method.admin_proxy_put.id,
+      aws_api_gateway_integration.admin_proxy_put.id,
+      aws_api_gateway_method.admin_proxy_delete.id,
+      aws_api_gateway_integration.admin_proxy_delete.id,
+      aws_api_gateway_method.admin_proxy_options.id,
+      aws_api_gateway_integration.admin_proxy_options.id,
     ]))
   }
 
@@ -62,7 +77,7 @@ resource "aws_api_gateway_deployment" "kyo8_portfolios" {
  * API Gateway Resource: /{proxy+}
  ********************************************************/
 
-resource "aws_api_gateway_resource" "proxy" {
+resource "aws_api_gateway_resource" "public_proxy" {
   parent_id   = aws_api_gateway_rest_api.kyo8_portfolio.root_resource_id
   rest_api_id = aws_api_gateway_rest_api.kyo8_portfolio.id
   path_part   = "{proxy+}"
@@ -72,22 +87,49 @@ resource "aws_api_gateway_resource" "proxy" {
  * GET
  ********************************************************/
 
-resource "aws_api_gateway_method" "proxy_get" {
+resource "aws_api_gateway_method" "public_proxy_get" {
   authorization = "NONE"
   http_method   = "GET"
   request_parameters = {
     "method.request.path.proxy" = true
   }
-  resource_id = aws_api_gateway_resource.proxy.id
+  resource_id = aws_api_gateway_resource.public_proxy.id
   rest_api_id = aws_api_gateway_rest_api.kyo8_portfolio.id
 }
 
-resource "aws_api_gateway_integration" "proxy_get" {
+resource "aws_api_gateway_integration" "public_proxy_get" {
   connection_type         = "INTERNET"
   http_method             = "GET"
   integration_http_method = "POST"
   passthrough_behavior    = "WHEN_NO_MATCH"
-  resource_id             = aws_api_gateway_resource.proxy.id
+  resource_id             = aws_api_gateway_resource.public_proxy.id
+  response_transfer_mode  = "BUFFERED"
+  rest_api_id             = aws_api_gateway_rest_api.kyo8_portfolio.id
+  timeout_milliseconds    = 29000
+  type                    = "AWS_PROXY"
+  uri                     = "arn:aws:apigateway:ap-northeast-1:lambda:path/2015-03-31/functions/${var.api_lambda_arn}/invocations"
+}
+
+/********************************************************
+ * OPTIONS
+ ********************************************************/
+
+resource "aws_api_gateway_method" "public_proxy_options" {
+  authorization = "NONE"
+  http_method   = "OPTIONS"
+  request_parameters = {
+    "method.request.path.proxy" = true
+  }
+  resource_id = aws_api_gateway_resource.public_proxy.id
+  rest_api_id = aws_api_gateway_rest_api.kyo8_portfolio.id
+}
+
+resource "aws_api_gateway_integration" "public_proxy_options" {
+  connection_type         = "INTERNET"
+  http_method             = "OPTIONS"
+  integration_http_method = "POST"
+  passthrough_behavior    = "WHEN_NO_MATCH"
+  resource_id             = aws_api_gateway_resource.public_proxy.id
   response_transfer_mode  = "BUFFERED"
   rest_api_id             = aws_api_gateway_rest_api.kyo8_portfolio.id
   timeout_milliseconds    = 29000
@@ -101,19 +143,20 @@ resource "aws_api_gateway_integration" "proxy_get" {
 
 resource "aws_api_gateway_resource" "admin" {
   parent_id   = aws_api_gateway_rest_api.kyo8_portfolio.root_resource_id
-  path_part   = "admin"
   rest_api_id = aws_api_gateway_rest_api.kyo8_portfolio.id
+  path_part   = "admin"
 }
 
 resource "aws_api_gateway_resource" "admin_proxy" {
   parent_id   = aws_api_gateway_resource.admin.id
-  path_part   = "{proxy+}"
   rest_api_id = aws_api_gateway_rest_api.kyo8_portfolio.id
+  path_part   = "{proxy+}"
 }
 
 /********************************************************
  * API Gateway Authorizer: Cognito User Pools
  ********************************************************/
+
 resource "aws_api_gateway_authorizer" "cognito_kyo8_portfolio" {
   name            = "cognito-kyo8-portfolio-${var.env}"
   identity_source = "method.request.header.Authorization"

@@ -22,8 +22,7 @@ kyo8-portfolio/
 │   ├── admin/     # 管理用 Next.js
 │   └── api/       # Go API / Lambda
 ├── infra/
-│   ├── stg/       # ステージング環境
-│   ├── prd/       # 本番環境
+│   ├── *.tf       # 本番環境
 │   └── modules/   # Terraformモジュール
 └── .github/
     └── workflows/ # CI/CD
@@ -35,11 +34,14 @@ kyo8-portfolio/
 
 # AWSアーキテクチャ
 
-<img src="assets/diagrams/aws-architecture.png" alt="AWS architecture" width="100%">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/diagrams/aws-architecture-dark.png">
+  <img src="assets/diagrams/aws-architecture.png" alt="AWS architecture" width="100%">
+</picture>
 
 # Terraform
 
-環境ごとに`stg`と`prd`を分離し、TerraformのstateをS3バケットで環境別に管理します。
+本番環境をTerraformで管理し、TerraformのstateをS3バケットに保存します。
 
 ## 主な管理対象：
 

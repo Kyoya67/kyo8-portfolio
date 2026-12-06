@@ -3,12 +3,10 @@ package middleware
 import "net/http"
 
 var allowedOrigins = map[string]bool{
-	"https://kyo8.dev":           true,
-	"https://admin.kyo8.dev":     true,
-	"https://stg.kyo8.dev":       true,
-	"https://admin.stg.kyo8.dev": true,
-	"http://localhost:3000":      true,
-	"http://localhost:3001":      true,
+	"https://kyo8.dev":       true,
+	"https://admin.kyo8.dev": true,
+	"http://localhost:3000":  true,
+	"http://localhost:3001":  true,
 }
 
 func CORS(next http.Handler) http.Handler {
@@ -17,7 +15,7 @@ func CORS(next http.Handler) http.Handler {
 		if allowedOrigins[origin] {
 			w.Header().Set("Access-Control-Allow-Origin", origin)
 			w.Header().Set("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS")
-			w.Header().Set("Access-Control-Allow-Headers", "Content-Type, Authorization")
+			w.Header().Set("Access-Control-Allow-Headers", "Content-Type, Authorization, X-Kyo8-Client")
 			w.Header().Set("Vary", "Origin")
 		}
 

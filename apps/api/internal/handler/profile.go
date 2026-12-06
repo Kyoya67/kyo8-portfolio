@@ -37,7 +37,7 @@ func (h *ProfileHandler) GetProfile(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	log.Printf("profile request succeeded: method=%s status=%d", r.Method, http.StatusOK)
+	log.Printf("profile request succeeded: source=%s method=%s status=%d", r.Header.Get("X-Kyo8-Client"), r.Method, http.StatusOK)
 }
 
 func (h *ProfileHandler) UpdateProfile(w http.ResponseWriter, r *http.Request) {
@@ -52,6 +52,6 @@ func (h *ProfileHandler) UpdateProfile(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	log.Printf("profile update succeeded: status=%d", http.StatusNoContent)
+	log.Printf("profile update succeeded: source=%s status=%d", r.Header.Get("X-Kyo8-Client"), http.StatusNoContent)
 	w.WriteHeader(http.StatusNoContent)
 }

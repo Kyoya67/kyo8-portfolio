@@ -33,6 +33,7 @@ export async function apiFetch(
   const auth = options?.auth ?? true;
   const request = async (): Promise<Response> => {
     const headers = new Headers(init?.headers);
+    headers.set("X-Kyo8-Client", "admin-web");
     if (auth) {
       const idToken = getIdToken();
       if (idToken) headers.set("Authorization", `Bearer ${idToken}`);
