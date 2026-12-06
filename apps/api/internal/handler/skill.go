@@ -36,7 +36,7 @@ func (h *SkillHandler) GetSkills(w http.ResponseWriter, r *http.Request) {
 		apperrors.ErrorHandler(w, r, err)
 		return
 	}
-	log.Printf("skills request succeeded: method=%s status=%d", r.Method, http.StatusOK)
+	log.Printf("skills request succeeded: source=%s method=%s status=%d", r.Header.Get("X-Kyo8-Client"), r.Method, http.StatusOK)
 }
 
 func (h *SkillHandler) UpdateSkills(w http.ResponseWriter, r *http.Request) {
@@ -51,6 +51,6 @@ func (h *SkillHandler) UpdateSkills(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	log.Printf("skills update succeeded: status=%d", http.StatusNoContent)
+	log.Printf("skills update succeeded: source=%s status=%d", r.Header.Get("X-Kyo8-Client"), http.StatusNoContent)
 	w.WriteHeader(http.StatusNoContent)
 }

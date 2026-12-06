@@ -18,7 +18,9 @@ export function getApiBaseUrl(): string {
 
 export async function apiFetch(path: string, init?: RequestInit): Promise<Response> {
   const url = `${getApiBaseUrl()}${path}`;
-  const res = await fetch(url, init);
+  const headers = new Headers(init?.headers);
+  headers.set("X-Kyo8-Client", "public-web");
+  const res = await fetch(url, { ...init, headers });
   if (!res.ok) {
     throw new ApiError(`Request to ${path} failed with status ${res.status}`, res.status);
   }
