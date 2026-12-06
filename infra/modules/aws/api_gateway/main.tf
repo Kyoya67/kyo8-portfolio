@@ -123,6 +123,31 @@ resource "aws_api_gateway_integration" "public_proxy_options" {
   uri                     = "arn:aws:apigateway:ap-northeast-1:lambda:path/2015-03-31/functions/${var.api_lambda_arn}/invocations"
 }
 
+moved {
+  from = aws_api_gateway_resource.proxy
+  to   = aws_api_gateway_resource.public_proxy
+}
+
+moved {
+  from = aws_api_gateway_method.proxy_get
+  to   = aws_api_gateway_method.public_proxy_get
+}
+
+moved {
+  from = aws_api_gateway_integration.proxy_get
+  to   = aws_api_gateway_integration.public_proxy_get
+}
+
+moved {
+  from = aws_api_gateway_method.proxy_options
+  to   = aws_api_gateway_method.public_proxy_options
+}
+
+moved {
+  from = aws_api_gateway_integration.proxy_options
+  to   = aws_api_gateway_integration.public_proxy_options
+}
+
 /********************************************************
  * API Gateway Resource: /admin/{proxy+}
  ********************************************************/
