@@ -260,4 +260,4 @@ Content-Type: application/json; charset=utf-8
 
 # 保有資格
 
-DynamoDB・API・管理画面で保有資格を管理します。[適用順序・初期SAAデータ登録・API仕様](docs/certifications.md)を参照してください。
+DynamoDB・API・管理画面で保有資格を管理します。[適用順序とAPI仕様](docs/certifications.md)を参照してください。
