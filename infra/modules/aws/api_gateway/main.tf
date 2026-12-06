@@ -50,7 +50,21 @@ resource "aws_api_gateway_deployment" "kyo8_portfolios" {
 
   triggers = {
     redeployment = sha1(jsonencode([
-      var.deploy_version
+      var.deploy_version,
+      aws_api_gateway_resource.public_proxy.id,
+      aws_api_gateway_method.public_proxy_get.id,
+      aws_api_gateway_integration.public_proxy_get.id,
+      aws_api_gateway_method.public_proxy_options.id,
+      aws_api_gateway_integration.public_proxy_options.id,
+      aws_api_gateway_resource.admin_proxy.id,
+      aws_api_gateway_method.admin_proxy_post.id,
+      aws_api_gateway_integration.admin_proxy_post.id,
+      aws_api_gateway_method.admin_proxy_put.id,
+      aws_api_gateway_integration.admin_proxy_put.id,
+      aws_api_gateway_method.admin_proxy_delete.id,
+      aws_api_gateway_integration.admin_proxy_delete.id,
+      aws_api_gateway_method.admin_proxy_options.id,
+      aws_api_gateway_integration.admin_proxy_options.id,
     ]))
   }
 
