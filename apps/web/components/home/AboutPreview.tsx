@@ -18,7 +18,7 @@ export default function AboutPreview({ profile, certifications }: { profile: Pro
 
         <div className="grid grid-cols-1 gap-8 p-6 sm:p-10 md:grid-cols-[auto_1fr_1fr] md:items-start md:gap-10">
           <div className="flow-root md:contents">
-            <div className="float-left mb-3 mr-5 border border-border p-2 sm:p-3 md:float-none md:m-0 md:justify-self-start">
+            <div className="float-left mr-5 border border-border p-2 sm:p-3 md:float-none md:m-0 md:justify-self-start">
               <Image
                 src="/makora.png"
                 alt={profile.name}
