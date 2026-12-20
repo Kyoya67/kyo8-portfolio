@@ -17,8 +17,8 @@ export default function AboutPreview({ profile, certifications }: { profile: Pro
         <PanelHeading number="01" title={t.about.title} />
 
         <div className="grid grid-cols-1 gap-8 p-6 sm:p-10 md:grid-cols-[auto_1fr_1fr] md:items-start md:gap-10">
-          <div className="flex items-start gap-5 md:contents">
-            <div className="shrink-0 border border-border p-2 sm:p-3 md:justify-self-start">
+          <div className="flow-root md:contents">
+            <div className="float-left mr-5 border border-border p-2 sm:p-3 md:float-none md:m-0 md:justify-self-start">
               <Image
                 src="/makora.png"
                 alt={profile.name}
@@ -28,14 +28,14 @@ export default function AboutPreview({ profile, certifications }: { profile: Pro
               />
             </div>
 
-            <div className="flex flex-col gap-4">
+            <div className="space-y-4">
               {paragraphs.map((paragraph) => (
                 <p key={paragraph} className="text-sm leading-relaxed text-fg-muted sm:text-base">
                   {paragraph}
                 </p>
               ))}
               {certifications.length > 0 && (
-                <section className="border-t border-border pt-4" aria-labelledby="certifications-title">
+                <section className="clear-left border-t border-border pt-4" aria-labelledby="certifications-title">
                   <h3 id="certifications-title" className="font-mono text-xs uppercase tracking-widest text-fg-muted">
                     {locale === "ja" ? "保有資格" : "Certifications"}
                   </h3>
